@@ -76,5 +76,17 @@ I verified the setup by simulating real usage:
 - Developers can work on `/projects` and `/dev-shared` without accessing `/secure`  
 - Ops can manage the system and access secure folders  
 - Manager has read-only access to necessary folders  
-- All permissions match the defined roles  
+- All permissions match the defined roles
 
+## Project permissions lab
+
+This second exercise applies group ownership and file permissions to a sample `/project` tree. It creates lab accounts and changes system permissions. Run it in a fresh disposable Linux VM.
+
+```bash
+sudo ./labs/project-permissions/permissions.sh
+sudo -u dev1 test -w /project/app/app.js
+sudo -u ops1 test -r /project/config/secrets.env
+sudo -u dev1 test ! -r /project/config/secrets.env
+```
+
+Developers can edit the sample application files and collaborate in `app/shared`. The operations account owns the configuration, logs, and scripts. The secrets file is accessible only to its owner among the lab accounts.
